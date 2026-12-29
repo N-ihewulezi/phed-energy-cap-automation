@@ -59,13 +59,13 @@ The solution uses Google Apps Script and Google Workspace tools to manage the mo
 
 The following diagram illustrates the end-to-end processing workflow.
 
-![Energy Cap Workflow](diagrams/energy-cap-workflow.png)
+![Energy Cap Workflow](diagrams/PHED_Energy_Cap_Workflow.png)
 
 ## 6. System Architecture
 
 The automation connects Google Drive, Google Apps Script and Google Sheets to process source documents and distribute validated information.
 
-![System Architecture](diagrams/system-architecture.png)
+![System Architecture](diagrams/PHED_Energy_Cap_Architecture.png)
 
 ### Main components
 
@@ -87,7 +87,7 @@ Source feeder names do not always correspond directly with the names used in reg
 
 The mapping process supports consistent identification and placement of monthly energy-cap values.
 
-![Feeder Mapping and Validation](diagrams/feeder-mapping-validation.png)
+![Feeder Mapping and Validation](diagrams/PHED_Feeder_Mapping_Validation.png)
 
 ### Parent and child feeder handling
 
@@ -97,7 +97,7 @@ The regional population process follows a parent-feeder approach.
 - Child feeders are not treated as independent parent mappings.
 - Where applicable, child feeders inherit the energy-cap value of their parent feeder.
 
-This approach helps maintain consistency between the feeder hierarchy and regional reporting structure.
+This approach maintains consistency between the feeder hierarchy and the regional reporting structure.
 
 ### Validation controls
 
@@ -126,13 +126,13 @@ Shows the extracted monthly energy-cap records.
 
 Shows how source business units and feeder names are linked to regional destination sheets.
 
-![Feeder Mapping](screenshots/feeder-mapping.png)
+![Feeder Mapping](screenshots/feeder-mappig.png)
 
 ### Regional Population
 
 Shows the destination regional reporting structure containing monthly energy-cap information.
 
-![Regional Population](screenshots/regional-population.png)
+![Regional Population](screenshots/regional-sheet.png).
 
 ### Validation and Audit
 
