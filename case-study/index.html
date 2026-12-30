@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PHED Energy-Cap Automation | Project Case Study</title>
+
+    <style>
+        :root {
+            --navy: #101C35;
+            --blue: #2563EB;
+            --pale: #EAF0F8;
+            --white: #FFFFFF;
+            --text: #253047;
+            --muted: #64748B;
+            --border: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #F7F9FC;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .hero {
+            background: var(--navy);
+            color: white;
+            padding: 75px 8%;
+        }
+
+        .hero .category {
+            color: #A9C5FF;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.2;
+            margin: 18px 0;
+            max-width: 850px;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #DCE6F5;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 45px 22px;
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: -5px;
+            margin-bottom: 35px;
+        }
+
+        .overview-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .overview-card h3 {
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .overview-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 24px;
+        }
+
+        section h2 {
+            color: var(--navy);
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        section h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin: 22px 0 8px;
+        }
+
+        section p {
+            margin-bottom: 14px;
+        }
+
+        ul, ol {
+            padding-left: 23px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .tools span {
+            background: var(--pale);
+            color: var(--navy);
+            border-radius: 20px;
+            padding: 7px 13px;
+            font-size: 13px;
+        }
+
+        figure {
+            margin: 22px 0;
+        }
+
+        figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        figcaption {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .evidence-grid figure {
+            margin: 0;
+        }
+
+        .documentation-links a {
+            display: block;
+            color: var(--blue);
+            text-decoration: none;
+            margin: 12px 0;
+        }
+
+        .documentation-links a:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            background: var(--pale);
+            border-left: 4px solid var(--blue);
+            padding: 16px 20px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        footer {
+            background: var(--navy);
+            color: #DCE6F5;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 55px 22px;
+            }
+
+            section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="category">Data Analytics · Process Automation</div>
+
+        <h1>PHED Monthly Energy-Cap Automation</h1>
+
+        <p>
+            Designing an automated workflow for extracting monthly energy-cap
+            information, mapping feeder records, validating data and populating
+            regional reporting sheets.
+        </p>
+    </header>
+
+    <main class="container">
+
+        <div class="overview">
+
+            <div class="overview-card">
+                <h3>Project Type</h3>
+                <p>Business Process Automation</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Tools</h3>
+                <p>Google Apps Script, Google Sheets and Google Drive</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Data Sources</h3>
+                <p>NERC monthly energy-cap publications</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Business Application</h3>
+                <p>Billing enquiries and bill reconciliation</p>
+            </div>
+
+        </div>
+
+        <section>
+            <h2>1. Project Background</h2>
+
+            <p>
+                Monthly energy-cap information published by the Nigerian
+                Electricity Regulatory Commission (NERC) is relevant to
+                electricity distribution operations and customer billing
+                enquiries.
+            </p>
+
+            <p>
+                Making this information available in the appropriate regional
+                reporting structure requires extracting source records,
+                identifying feeder relationships and updating monthly
+                spreadsheets.
+            </p>
+
+            <p>
+                This project was developed to automate these activities and
+                improve access to structured monthly energy-cap information
+                for operational use.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. The Business Problem</h2>
+
+            <p>
+                Processing monthly energy-cap information manually involves
+                several repetitive activities, including:
+            </p>
+
+            <ul>
+                <li>Extracting feeder names and cap values from source documents.</li>
+                <li>Identifying the correct business unit and feeder.</li>
+                <li>Matching source feeder names to regional reporting sheets.</li>
+                <li>Checking for missing and duplicate records.</li>
+                <li>Updating the appropriate monthly reporting periods.</li>
+                <li>Reviewing inconsistencies across regional worksheets.</li>
+            </ul>
+
+            <p>
+                These activities can become difficult to maintain consistently
+                across multiple business units and reporting periods.
+            </p>
+        </section>
+
+        <section>
+            <h2>3. The Solution</h2>
+
+            <p>
+                I developed an automated workflow using Google Apps Script,
+                Google Drive and Google Sheets to manage the processing of
+                monthly energy-cap information.
+            </p>
+
+            <p>The workflow covers the following stages:</p>
+
+            <ol>
+                <li>Receiving monthly PDF and CSV source documents.</li>
+                <li>Extracting tabular information, using OCR where required.</li>
+                <li>Standardising business-unit and feeder names.</li>
+                <li>Matching source records through a feeder mapping table.</li>
+                <li>Validating records and identifying exceptions.</li>
+                <li>Populating the appropriate regional reporting sheets.</li>
+                <li>Recording processing outcomes for audit and review.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>4. Workflow Design</h2>
+
+            <figure>
+                <img
+                    src="../diagrams/PHED_Energy_Cap_Workflow.png"
+                    alt="PHED monthly energy-cap automation workflow">
+                <figcaption>
+                    End-to-end workflow from source document intake to regional reporting.
+                </figcaption>
+            </figure>
+
+            <h3>System Architecture</h3>
+
+            <figure>
+                <img
+                    src="../diagrams/PHED_Energy_Cap_Architecture.png"
+                    alt="PHED energy-cap automation system architecture">
+                <figcaption>
+                    Main components involved in document processing,
+                    feeder mapping, validation and reporting.
+                </figcaption>
+            </figure>
+
+            <h3>Feeder Mapping and Validation</h3>
+
+            <figure>
+                <img
+                    src="../diagrams/PHED_Feeder_Mapping_Validation.png"
+                    alt="Feeder mapping and validation workflow">
+                <figcaption>
+                    Mapping and validation path for source feeder records.
+                </figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>5. Data Mapping and Quality Controls</h2>
+
+            <p>
+                A central feeder mapping table connects source business units
+                and feeder names to their corresponding regional reporting
+                sheets.
+            </p>
+
+            <p>
+                The regional population process follows a parent-feeder
+                structure. Parent feeders are the primary destination records,
+                while applicable child feeders inherit their parent's cap.
+            </p>
+
+            <h3>Validation areas</h3>
+
+            <ul>
+                <li>Unmapped source feeders.</li>
+                <li>Mapped feeders missing from source documents.</li>
+                <li>Duplicate or conflicting source records.</li>
+                <li>Missing or invalid cap values.</li>
+                <li>Conflicting destination values.</li>
+                <li>Reporting-period alignment.</li>
+            </ul>
+
+            <p>
+                The workbook includes import reporting and audit worksheets
+                to support the review of processing issues. Its inspected
+                import report includes a blocked-write outcome when problems
+                are detected.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. Implementation Evidence</h2>
+
+            <p>
+                The following examples show the workbook structures used
+                during source extraction, feeder mapping, regional population
+                and validation.
+            </p>
+
+            <div class="evidence-grid">
+
+                <figure>
+                    <img
+                        src="../screenshots/monthly-source-data.png"
+                        alt="Monthly source energy-cap data">
+                    <figcaption>Monthly source data.</figcaption>
+                </figure>
+
+                <figure>
+                    <img
+                        src="../screenshots/feeder-mappig.png"
+                        alt="Feeder mapping worksheet">
+                    <figcaption>Source-to-destination feeder mapping.</figcaption>
+                </figure>
+
+                <figure>
+                    <img
+                        src="../screenshots/regional-sheet.png"
+                        alt="Regional energy-cap reporting sheet">
+                    <figcaption>Regional population output.</figcaption>
+                </figure>
+
+                <figure>
+                    <img
+                        src="../screenshots/validation-audit.png"
+                        alt="Validation and audit worksheet">
+                    <figcaption>Validation and audit structure.</figcaption>
+                </figure>
+
+                <figure>
+                    <img
+                        src="../screenshots/import-log.png"
+                        alt="Import log showing document processing outcomes">
+                    <figcaption>Import log and processing history.</figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Business Value</h2>
+
+            <ul>
+                <li>
+                    Organises monthly energy-cap information in structured
+                    regional reporting sheets.
+                </li>
+                <li>
+                    Reduces repetitive manual extraction, mapping and
+                    spreadsheet population activities.
+                </li>
+                <li>
+                    Supports consistent feeder identification through a
+                    central mapping structure.
+                </li>
+                <li>
+                    Provides validation and exception-review mechanisms.
+                </li>
+                <li>
+                    Maintains processing logs and audit information.
+                </li>
+                <li>
+                    Makes applicable monthly cap information easier to
+                    retrieve during billing enquiries and reconciliation.
+                </li>
+            </ul>
+
+            <div class="note">
+                No numerical time-saving or error-reduction claim is included
+                because a verified before-and-after measurement has not been
+                established for this case study.
+            </div>
+        </section>
+
+        <section>
+            <h2>8. Tools and Technologies</h2>
+
+            <div class="tools">
+                <span>Google Apps Script</span>
+                <span>Google Sheets</span>
+                <span>Google Drive</span>
+                <span>PDF Processing</span>
+                <span>OCR</span>
+                <span>CSV Processing</span>
+                <span>Data Validation</span>
+                <span>Process Automation</span>
+                <span>Operational Reporting</span>
+            </div>
+        </section>
+
+        <section class="documentation-links">
+            <h2>9. Technical Documentation</h2>
+
+            <p>
+                Additional documentation explains the system design,
+                workbook structure and validation approach.
+            </p>
+
+            <a href="../documentation/technical-overview.md">
+                Technical Overview
+            </a>
+
+            <a href="../documentation/data-dictionary.md">
+                Workbook Data Dictionary
+            </a>
+
+            <a href="../documentation/validation-and-exception-handling.md">
+                Validation and Exception Handling
+            </a>
+        </section>
+
+        <section>
+            <h2>10. Project Scope</h2>
+
+            <p>
+                This public case study presents the business problem,
+                processing methodology, workflow design, validation approach
+                and implementation evidence.
+            </p>
+
+            <p>
+                The production Google Apps Script source code is not included
+                in this repository.
+            </p>
+
+            <p>
+                The monthly energy-cap information is sourced from public
+                regulatory publications. The workflow diagrams are
+                conceptual illustrations, while the screenshots provide
+                examples of the implemented workbook structure.
+            </p>
+
+            <p>
+                <strong>Data source:</strong>
+                <a href="https://nerc.gov.ng/" target="_blank" rel="noopener noreferrer">
+                    Nigerian Electricity Regulatory Commission
+                </a>
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        PHED Monthly Energy-Cap Automation |
+        Business Process Automation and Operational Reporting
+    </footer>
+
+</body>
+</html>
+```
