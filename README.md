@@ -132,7 +132,7 @@ Shows how source business units and feeder names are linked to regional destinat
 
 Shows the destination regional reporting structure containing monthly energy-cap information.
 
-![Regional Population](screenshots/regional-sheet.png).
+![Regional Population](screenshots/regional-sheet.png)
 
 ### Validation and Audit
 
@@ -162,13 +162,15 @@ The automation provides several operational benefits:
 - **Traceability:** Import logs and audit worksheets provide records for reviewing processing outcomes.
 - **Billing support:** Structured access to monthly energy-cap information supports customer billing enquiries and bill reconciliation.
 
-## 11. Project Documentation
+## 11. Project Documentation and Case Study
 
-Additional technical documentation is organised in the `documentation/` folder.
+The technical documentation is organised in the `documentation/` folder:
 
-- Technical overview
-- Workbook data dictionary
-- Validation and exception handling
+- [Technical overview](documentation/technical-overview.md)
+- [Workbook data dictionary](documentation/data-dictionary.md)
+- [Validation and exception handling](documentation/validation-and-exception-handling.md)
+
+A separate visual case study is available at [case-study/index.html](case-study/index.html). It brings together the business context, workflow diagrams, implementation screenshots and technical documentation links.
 
 ## 12. Data Source
 
@@ -189,15 +191,16 @@ phed-energy-cap-automation/
 │   └── validation-and-exception-handling.md
 │
 ├── diagrams/
-│   ├── energy-cap-workflow.png
-│   ├── system-architecture.png
-│   └── feeder-mapping-validation.png
+│   ├── PHED_Energy_Cap_Workflow.png
+│   ├── PHED_Energy_Cap_Architecture.png
+│   └── PHED_Feeder_Mapping_Validation.png
 │
 ├── screenshots/
 │   ├── monthly-source-data.png
-│   ├── feeder-mapping.png
-│   ├── regional-population.png
-│   └── validation-audit.png
+│   ├── feeder-mappig.png
+│   ├── regional-sheet.png
+│   ├── validation-audit.png
+│   └── import-log.png
 │
 └── case-study/
     └── index.html
